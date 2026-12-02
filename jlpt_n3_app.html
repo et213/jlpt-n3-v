@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JLPT N3 試験直前 頻出80問マスター</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --correct: #16a34a;
+    --correct-bg: #dcfce7;
+    --wrong: #dc2626;
+    --wrong-bg: #fee2e2;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 16px;
+    line-height: 1.7;
+  }
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  header {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  h1 {
+    font-size: 1.3rem;
+    margin: 0;
+    color: var(--primary);
+  }
+  .controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    padding: 10px 16px;
+    transition: 0.15s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+  .btn-outline:hover { background: #f1f5f9; }
+  .btn-danger { background: var(--wrong); color: #fff; }
+  .btn-danger:hover { background: #b91c1c; }
+  .btn-sm { padding: 6px 12px; font-size: 0.85rem; }
+
+  .card {
+    background: var(--card);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    margin-bottom: 16px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .stat-box {
+    background: #f1f5f9;
+    padding: 14px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary);
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .progress-bar-wrap {
+    background: #e2e8f0;
+    border-radius: 999px;
+    height: 12px;
+    overflow: hidden;
+    margin: 12px 0 20px;
+  }
+  .progress-bar-fill {
+    background: var(--primary);
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .mode-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .mode-buttons .full-width {
+    grid-column: span 2;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    background: #dbeafe;
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  .question-text {
+    font-size: 1.25rem;
+    margin: 12px 0 20px;
+    font-weight: 500;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-btn {
+    text-align: left;
+    background: #fff;
+    border: 2px solid var(--border);
+    padding: 14px 16px;
+    font-size: 1.1rem;
+    font-weight: normal;
+    border-radius: 10px;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #eff6ff;
+  }
+  .option-btn.correct {
+    border-color: var(--correct);
+    background: var(--correct-bg);
+    color: #14532d;
+    font-weight: bold;
+  }
+  .option-btn.wrong {
+    border-color: var(--wrong);
+    background: var(--wrong-bg);
+    color: #7f1d1d;
+  }
+  .explanation {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    display: none;
+  }
+  .hide-ruby rt {
+    display: none;
+  }
+  ruby { ruby-align: center; }
+  rt { font-size: 0.6em; color: #475569; }
+  .hidden { display: none !important; }
+  @media (max-width: 520px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .mode-buttons { grid-template-columns: 1fr; }
+    .mode-buttons .full-width { grid-column: span 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>JLPT N3 頻出80問マスター</h1>
+    <div class="controls">
+      <button id="toggleRubyBtn" class="btn-outline btn-sm" onclick="toggleRuby()">ふりがな: ON</button>
+      <button id="homeBtn" class="btn-outline btn-sm hidden" onclick="showHome()">ホームへ戻る</button>
+    </div>
+  </header>
+
+  <!-- ホーム画面 -->
+  <div id="homeScreen" class="card">
+    <h2 style="margin-top:0; font-size:1.15rem;">現在の学習到達度</h2>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCleared">0 / 80</div>
+        <div class="stat-label">正解済み（到達度）</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-label">通算正答率</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrongCount" style="color:var(--wrong);">0問</div>
+        <div class="stat-label">要復習（間違えた問題）</div>
+      </div>
+    </div>
+
+    <div style="font-size:0.85rem; color:var(--muted); display:flex; justify-content:space-between;">
+      <span>マスター進捗</span>
+      <span id="progressPercent">0%</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+
+    <div class="mode-buttons">
+      <button class="btn-primary" onclick="startQuiz('vocab')">文字・語彙（40問）</button>
+      <button class="btn-primary" onclick="startQuiz('grammar')">文法（40問）</button>
+      <button class="btn-outline full-width" onclick="startQuiz('all')">全80問ランダムに挑戦</button>
+      <button id="retryWrongBtn" class="btn-danger full-width" onclick="startQuiz('wrong')">間違えた問題だけ再トライ（0問）</button>
+    </div>
+
+    <div style="margin-top:24px; text-align:right;">
+      <button class="btn-outline btn-sm" style="color:var(--muted);" onclick="resetProgress()">学習データをリセット</button>
+    </div>
+  </div>
+
+  <!-- クイズ画面 -->
+  <div id="quizScreen" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span class="badge" id="qCategory">文字・語彙</span>
+      <span style="font-size:0.9rem; color:var(--muted); font-weight:bold;" id="qCounter">1 / 40</span>
+    </div>
+    <div class="question-text" id="qText"></div>
+    <div class="options" id="optionsContainer"></div>
+    <div class="explanation" id="explanationBox">
+      <div id="resultLabel" style="font-weight:bold; margin-bottom:6px;"></div>
+      <div id="explanationText"></div>
+      <div style="margin-top:14px; text-align:right;">
+        <button class="btn-primary" onclick="nextQuestion()">次の問題へ →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 結果画面 -->
+  <div id="resultScreen" class="card hidden" style="text-align:center;">
+    <h2>セット完了！お疲れさまでした！</h2>
+    <p style="font-size:1.2rem;">今回のスコア：<strong id="sessionScore" style="color:var(--primary); font-size:1.5rem;">0 / 0</strong></p>
+    <p id="resultMessage" style="color:var(--muted);"></p>
+    <div style="display:flex; gap:12px; justify-content:center; margin-top:20px; flex-wrap:wrap;">
+      <button id="retrySessionWrongBtn" class="btn-danger hidden" onclick="retrySessionWrong()">今回間違えた問題だけやり直す</button>
+      <button class="btn-primary" onclick="showHome()">ホーム画面で到達度を見る</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// JLPT N3 頻出80問データベース（文字・語彙40問 + 文法40問）
+const questionsData = [
+  // === 文字・語彙（1〜40） ===
+  { id: 1, cat: "文字・語彙", q: "この<u>製品</u>は海外でも人気がある。", opts: ["せいひん", "せいびん", "しょうひん", "しょうびん"], ans: 0, exp: "「製品（せいひん）」＝工場などで作られた品物。「商品（しょうひん）」と混同しないように注意。" },
+  { id: 2, cat: "文字・語彙", q: "試験の<u>結果</u>をインターネットで確認する。", opts: ["けっか", "けつか", "けっ果", "きっか"], ans: 0, exp: "「結果（けっか）」は促音（っ）になります。" },
+  { id: 3, cat: "文字・語彙", q: "両親に心配を<u>かけて</u>しまった。", opts: ["掛けて", "欠けて", "描けて", "駆けて"], ans: 0, exp: "「心配をかける」の「かける」は「掛ける」と書きます。" },
+  { id: 4, cat: "文字・語彙", q: "道路が<u>混雑</u>していて、バスが遅れた。", opts: ["こんざつ", "こんさつ", "こざつ", "ごんざつ"], ans: 0, exp: "「混雑（こんざつ）」＝人や車がたくさん集まってごちゃごちゃすること。" },
+  { id: 5, cat: "文字・語彙", q: "田中さんはいつも<u>礼儀</u>正しい人だ。", opts: ["れいぎ", "れいき", "らいぎ", "りょうぎ"], ans: 0, exp: "「礼儀（れいぎ）」＝社会生活上のマナーや作法。" },
+  { id: 6, cat: "文字・語彙", q: "会議の資料を<u>印刷</u>してください。", opts: ["いんさつ", "いんさ", "いんしゃつ", "いんさい"], ans: 0, exp: "「印刷（いんさつ）」＝プリントすること。" },
+  { id: 7, cat: "文字・語彙", q: "この町の人口は毎年<u>減少</u>している。", opts: ["げんしょう", "けんしょう", "げんそう", "けんそう"], ans: 0, exp: "「減少（げんしょう）」＝減ること。反対語は「増加（ぞうか）」。" },
+  { id: 8, cat: "文字・語彙", q: "彼女の意見に<u>賛成</u>する人は多かった。", opts: ["さんせい", "さんしょう", "せんせい", "さんさい"], ans: 0, exp: "「賛成（さんせい）」＝よいと思って同意すること。反対語は「反対（はんたい）」。" },
+  { id: 9, cat: "文字・語彙", q: "アルバイトの<u>経験</u>が役に立った。", opts: ["けいけん", "けんけん", "けいげん", "きょうけん"], ans: 0, exp: "「経験（けいけん）」＝実際に見たり聞いたり行ったりすること。" },
+  { id: 10, cat: "文字・語彙", q: "電車の中に傘を<u>忘れて</u>しまった。", opts: ["わすれて", "たおれて", "なれて", "はなれて"], ans: 0, exp: "「忘れる（わすれる）」＝記憶からなくなる、置き忘れる。" },
+  { id: 11, cat: "文字・語彙", q: "地震に備えて、水や食料を（  ）しておく。", opts: ["<ruby>準備<rt>じゅんび</rt></ruby>", "<ruby>整理<rt>せいり</rt></ruby>", "<ruby>修理<rt>しゅうり</rt></ruby>", "<ruby>管理<rt>かんり</rt></ruby>"], ans: 0, exp: "前もって用意することは「準備（じゅんび）」を使います。" },
+  { id: 12, cat: "文字・語彙", q: "風邪をひいたので、今日は学校を（  ）します。", opts: ["<ruby>欠席<rt>けっせき</rt></ruby>", "<ruby>出席<rt>しゅっせき</rt></ruby>", "<ruby>遅刻<rt>ちこく</rt></ruby>", "<ruby>早退<rt>そうたい</rt></ruby>"], ans: 0, exp: "学校や会議を休むことは「欠席（けっせき）」です。" },
+  { id: 13, cat: "文字・語彙", q: "この<ruby>仕事<rt>しごと</rt></ruby>は（  ）がかかるが、やりがいがある。", opts: ["<ruby>手間<rt>てま</rt></ruby>", "<ruby>手前<rt>てまえ</rt></ruby>", "<ruby>手段<rt>しゅだん</rt></ruby>", "<ruby>手本<rt>てほん</rt></ruby>"], ans: 0, exp: "「手間（てま）がかかる」＝時間や労力が多くかかるという意味の慣用表現です。" },
+  { id: 14, cat: "文字・語彙", q: "部長の<ruby>予定<rt>よてい</rt></ruby>を（  ）してから、会議の日を決めます。", opts: ["<ruby>確認<rt>かくにん</rt></ruby>", "<ruby>発見<rt>はっけん</rt></ruby>", "<ruby>発明<rt>はつめい</rt></ruby>", "<ruby>理解<rt>りかい</rt></ruby>"], ans: 0, exp: "間違いがないか確かめることは「確認（かくにん）」です。" },
+  { id: 15, cat: "文字・語彙", q: "雨で試合が（  ）になり、来週に延期された。", opts: ["<ruby>中止<rt>ちゅうし</rt></ruby>", "<ruby>終了<rt>しゅうりょう</rt></ruby>", "<ruby>完成<rt>かんせい</rt></ruby>", "<ruby>禁止<rt>きんし</rt></ruby>"], ans: 0, exp: "予定していたことを途中でやめる・取りやめることは「中止（ちゅうし）」です。" },
+  { id: 16, cat: "文字・語彙", q: "知らない人に<ruby>道<rt>みち</rt></ruby>を（  ）に教えてあげた。", opts: ["<ruby>親切<rt>しんせつ</rt></ruby>", "<ruby>新鮮<rt>しんせん</rt></ruby>", "<ruby>深刻<rt>しんこく</rt></ruby>", "<ruby>真剣<rt>しんけん</rt></ruby>"], ans: 0, exp: "思いやりをもって助ける様子は「親切（しんせつ）」です。" },
+  { id: 17, cat: "文字・語彙", q: "野菜は（  ）なうちに食べたほうがおいしい。", opts: ["<ruby>新鮮<rt>しんせん</rt></ruby>", "<ruby>清潔<rt>せいけつ</rt></ruby>", "<ruby>快適<rt>かいてき</rt></ruby>", "<ruby>豊富<rt>ほうふ</rt></ruby>"], ans: 0, exp: "食べ物などが新しく生き生きしている様子は「新鮮（しんせん）」です。" },
+  { id: 18, cat: "文字・語彙", q: "この<ruby>問題<rt>もんだい</rt></ruby>は（  ）すぎて、私には解けない。", opts: ["<ruby>複雑<rt>ふくざつ</rt></ruby>", "<ruby>単純<rt>たんじゅん</rt></ruby>", "<ruby>普通<rt>ふつう</rt></ruby>", "<ruby>適当<rt>てきとう</rt></ruby>"], ans: 0, exp: "入り組んでいて分かりにくいことは「複雑（ふくざつ）」。反対語は「単純（たんじゅん）」。" },
+  { id: 19, cat: "文字・語彙", q: "部屋を（  ）にしておかないと、ほこりがたまる。", opts: ["<ruby>清潔<rt>せいけつ</rt></ruby>", "<ruby>正直<rt>しょうじき</rt></ruby>", "<ruby>正確<rt>せいかく</rt></ruby>", "<ruby>正式<rt>せいしき</rt></ruby>"], ans: 0, exp: "汚れがなくきれいな状態は「清潔（せいけつ）」です。" },
+  { id: 20, cat: "文字・語彙", q: "<ruby>急<rt>きゅう</rt></ruby>に雨が（  ）だして、服がぬれてしまった。", opts: ["<ruby>降<rt>ふ</rt></ruby>り", "<ruby>吹<rt>ふ</rt></ruby>き", "<ruby>落<rt>お</rt></ruby>ち", "<ruby>流<rt>なが</rt></ruby>れ"], ans: 0, exp: "雨や雪には「降る（ふる）」を使います。「～だす」は急な開始を表します。" },
+  { id: 21, cat: "文字・語彙", q: "テストの点数が下がって、（  ）している。", opts: ["がっかり", "すっきり", "はっきり", "びっくり"], ans: 0, exp: "「がっかりする」＝期待がはずれて元気がなくなる、失望する様子を表すオノマトペです。" },
+  { id: 22, cat: "文字・語彙", q: "朝早く起きて散歩したら、気分が（  ）した。", opts: ["すっきり", "うっかり", "しっかり", "ぎっしり"], ans: 0, exp: "「すっきりする」＝余計なものがなく気持ちがさわやかになる様子。" },
+  { id: 23, cat: "文字・語彙", q: "（  ）していて、約束の時間を忘れてしまった。", opts: ["うっかり", "ぴったり", "ぐっすり", "たっぷり"], ans: 0, exp: "「うっかり」＝不注意でミスをする様子。" },
+  { id: 24, cat: "文字・語彙", q: "昨日の夜は疲れていたので、朝まで（  ）眠れた。", opts: ["ぐっすり", "はっきり", "こっそり", "のんびり"], ans: 0, exp: "「ぐっすり眠る」＝深くよく眠る様子を表す決まった表現です。" },
+  { id: 25, cat: "文字・語彙", q: "週末は家で（  ）過ごしたい。", opts: ["のんびり", "きっちり", "ぴったり", "あっさり"], ans: 0, exp: "「のんびり」＝急がずゆったりと落ち着いて過ごす様子。" },
+  { id: 26, cat: "文字・語彙", q: "この靴は私の足に（  ）合う。", opts: ["ぴったり", "さっぱり", "しっかり", "すっかり"], ans: 0, exp: "「ぴったり」＝サイズや時間などがちょうどよく合う様子。" },
+  { id: 27, cat: "文字・語彙", q: "風邪はもう（  ）治りました。", opts: ["すっかり", "うっかり", "がっかり", "ぎっしり"], ans: 0, exp: "「すっかり」＝全部、完全にという意味の副詞です。" },
+  { id: 28, cat: "文字・語彙", q: "彼の説明は（  ）していて、とても分かりやすい。", opts: ["はっきり", "ぼんやり", "こっそり", "ふっくら"], ans: 0, exp: "「はっきり」＝明確で分かりやすい様子。" },
+  { id: 29, cat: "文字・語彙", q: "箱の中にチョコレートが（  ）詰まっている。", opts: ["ぎっしり", "あっさり", "ゆっくり", "びっくり"], ans: 0, exp: "「ぎっしり」＝隙間なくいっぱいに詰まっている様子。" },
+  { id: 30, cat: "文字・語彙", q: "両親に（  ）プレゼントを買った。", opts: ["こっそり", "ぐっすり", "すっきり", "きっぱり"], ans: 0, exp: "「こっそり」＝他の人に気づかれないように静かにする様子。" },
+  { id: 31, cat: "文字・語彙", q: "<u>だんだん</u>暖かくなってきましたね。", opts: ["少しずつ", "急に", "ずっと", "もうすぐ"], ans: 0, exp: "類義語問題：「だんだん」＝「少しずつ」「次第に」と同じ意味です。" },
+  { id: 32, cat: "文字・語彙", q: "この機械の<u>操作</u>は簡単だ。", opts: ["使い方", "作り方", "直し方", "買い方"], ans: 0, exp: "「操作（そうさ）」＝機械などを動かして使うこと。" },
+  { id: 33, cat: "文字・語彙", q: "<u>結局</u>、そのパーティーには行かなかった。", opts: ["いろいろ考えたあとで、最後に", "最初から", "本当は", "たぶん"], ans: 0, exp: "「結局（けっきょく）」＝いろいろあった末の最終的な結論。" },
+  { id: 34, cat: "文字・語彙", q: "約束を<u>破って</u>はいけない。", opts: ["守らないで", "忘れて", "変えて", "決めて"], ans: 0, exp: "「約束を破る」＝約束を守らないこと。" },
+  { id: 35, cat: "文字・語彙", q: "彼は<u>正直</u>な人だから、うそはつかない。", opts: ["うそをつかない", "頭がいい", "お金持ち", "やさしい"], ans: 0, exp: "「正直（しょうじき）」＝うそやごまかしがないこと。" },
+  { id: 36, cat: "文字・語彙", q: "「<ruby>苦情<rt>くじょう</rt></ruby>」の正しい使い方はどれですか。", opts: ["<ruby>近所<rt>きんじょ</rt></ruby>から音がうるさいと<ruby>苦情<rt>くじょう</rt></ruby>が来た。", "テストが難しくて<ruby>苦情<rt>くじょう</rt></ruby>を言った。", "<ruby>友達<rt>ともだち</rt></ruby>と<ruby>苦情<rt>くじょう</rt></ruby>を話し合った。", "おなかが痛くて<ruby>苦情<rt>くじょう</rt></ruby>が出た。"], ans: 0, exp: "「苦情（くじょう）」＝迷惑や不満を相手に訴えること（クレーム）。" },
+  { id: 37, cat: "文字・語彙", q: "「<ruby>影響<rt>えいきょう</rt></ruby>」の正しい使い方はどれですか。", opts: ["<ruby>台風<rt>たいふう</rt></ruby>の<ruby>影響<rt>えいきょう</rt></ruby>で<ruby>電車<rt>でんしゃ</rt></ruby>が止まった。", "新しい<ruby>影響<rt>えいきょう</rt></ruby>を買った。", "毎日<ruby>影響<rt>えいきょう</rt></ruby>を食べている。", "この<ruby>部屋<rt>へや</rt></ruby>は<ruby>影響<rt>えいきょう</rt></ruby>が広い。"], ans: 0, exp: "「影響（えいきょう）」＝ある物事の動きが他のものに作用・変化を与えること。" },
+  { id: 38, cat: "文字・語彙", q: "「<ruby>節約<rt>せつやく</rt></ruby>」の正しい使い方はどれですか。", opts: ["電気代を<ruby>節約<rt>せつやく</rt></ruby>するために、こまめに電気を消す。", "時間に<ruby>節約<rt>せつやく</rt></ruby>して駅へ急いだ。", "友達と遊ぶ<ruby>節約<rt>せつやく</rt></ruby>をした。", "この本はとても<ruby>節約<rt>せつやく</rt></ruby>だ。"], ans: 0, exp: "「節約（せつやく）」＝無駄遣いを減らして大切に使うこと。" },
+  { id: 39, cat: "文字・語彙", q: "「<ruby>偶然<rt>ぐうぜん</rt></ruby>」の正しい使い方はどれですか。", opts: ["駅で<ruby>偶然<rt>ぐうぜん</rt></ruby>高校時代の友達に会った。", "毎日<ruby>偶然<rt>ぐうぜん</rt></ruby>7時に起きている。", "計画どおりに<ruby>偶然<rt>ぐうぜん</rt></ruby>成功した。", "彼は<ruby>偶然<rt>ぐうぜん</rt></ruby>な性格だ。"], ans: 0, exp: "「偶然（ぐうぜん）」＝予定や予期せず思いがけなく起こること。" },
+  { id: 40, cat: "文字・語彙", q: "「<ruby>済<rt>す</rt></ruby>む」の正しい使い方はどれですか。", opts: ["ホテルの<ruby>支払<rt>しはら</rt></ruby>いはもう<ruby>済<rt>す</rt></ruby>んでいます。", "新しい家に<ruby>済<rt>す</rt></ruby>んでいます。", "水が<ruby>済<rt>す</rt></ruby>んでいてきれいだ。", "この服はサイズが少し<ruby>済<rt>す</rt></ruby>む。"], ans: 0, exp: "「済む（すむ）」＝用事や支払いが終わること。「住む（すむ）」と漢字の使い分けに注意。" },
+
+  // === 文法（41〜80） ===
+  { id: 41, cat: "文法", q: "<ruby>日本<rt>にほん</rt></ruby>へ来た（  ）のころは、日本語がほとんど話せなかった。", opts: ["ばかり", "ところ", "まま", "はず"], ans: 0, exp: "「た形＋ばかり」＝〜してからあまり時間が経っていないことを表します。" },
+  { id: 42, cat: "文法", q: "ちょうど今から昼ごはんを食べる（  ）です。", opts: ["ところ", "ばかり", "こと", "もの"], ans: 0, exp: "「辞書形＋ところだ」＝これからちょうどその動作を始める直前を表します。" },
+  { id: 43, cat: "文法", q: "テレビをつけた（  ）、寝てしまった。", opts: ["まま", "ながら", "うちに", "とおり"], ans: 0, exp: "「た形＋まま」＝その状態を変えないで次の動作をすることを表します。" },
+  { id: 44, cat: "文法", q: "<ruby>天気予報<rt>てんきよほう</rt></ruby>（  ）、午後は雨が降るそうだ。", opts: ["によると", "によって", "について", "に対して"], ans: 0, exp: "「〜によると」＝情報源を示し、後ろに「〜そうだ」「〜ということだ」などの伝聞が続きます。" },
+  { id: 45, cat: "文法", q: "<ruby>日本<rt>にほん</rt></ruby>の<ruby>文化<rt>ぶんか</rt></ruby>（  ）レポートを書いています。", opts: ["について", "によって", "にとって", "にくらべて"], ans: 0, exp: "「〜について」＝〜をテーマ・対象として、という意味です。" },
+  { id: 46, cat: "文法", q: "私（  ）、<ruby>家族<rt>かぞく</rt></ruby>が一番大切です。", opts: ["にとって", "について", "によって", "に対して"], ans: 0, exp: "「〜にとって」＝〜の立場から見ると、という評価の基準を表します。" },
+  { id: 47, cat: "文法", q: "<ruby>国<rt>くに</rt></ruby>や地域（  ）、習慣や考え方が違う。", opts: ["によって", "について", "にとって", "おかげで"], ans: 0, exp: "「〜によって」＝〜が違うとそれに応じて変わる（多様性・違い）を表します。" },
+  { id: 48, cat: "文法", q: "<ruby>先生<rt>せんせい</rt></ruby>が教えてくださった（  ）、試験に合格できました。", opts: ["おかげで", "せいで", "ために", "ように"], ans: 0, exp: "「〜おかげで」＝よい結果になった原因・感謝を表します。悪い結果には「せいで」を使います。" },
+  { id: 49, cat: "文法", q: "バスが遅れた（  ）、授業に間に合わなかった。", opts: ["せいで", "おかげで", "はずで", "つもりで"], ans: 0, exp: "「〜せいで」＝悪い結果になった原因を表します。" },
+  { id: 50, cat: "文法", q: "<ruby>健康<rt>けんこう</rt></ruby>の（  ）、毎日30分歩くようにしている。", opts: ["ために", "ように", "せいで", "おかげで"], ans: 0, exp: "「名詞＋のために」＝目的（〜を目的として）を表します。" },
+  { id: 51, cat: "文法", q: "後ろの席の人にも聞こえる（  ）、大きな声で話した。", opts: ["ように", "ために", "そうに", "みたいに"], ans: 0, exp: "無意志動詞（聞こえる・わかる・なる等）や可能形に接続して目的を表すときは「ように」を使います。" },
+  { id: 52, cat: "文法", q: "田中さんは今朝「休む」と言っていたから、今日は来ない（  ）だ。", opts: ["はず", "わけ", "つもり", "まま"], ans: 0, exp: "「〜はずだ」＝客観的な理由・根拠がある確実な推量を表します。" },
+  { id: 53, cat: "文法", q: "どんなに忙しくても、朝ごはんは食べる（  ）している。", opts: ["ように", "ことに", "そうに", "だけに"], ans: 0, exp: "「辞書形＋ようにしている」＝習慣・努力してそうすることを表します。" },
+  { id: 54, cat: "文法", q: "来月からダイエットをする（  ）した。", opts: ["ことに", "ように", "ものに", "ところに"], ans: 0, exp: "「辞書形＋ことにする」＝自分の意志で決めることを表します。" },
+  { id: 55, cat: "文法", q: "来月、大阪へ出張に行く（  ）なった。", opts: ["ことに", "ように", "そうに", "はずで"], ans: 0, exp: "「辞書形＋ことになる」＝自分の意志ではなく、規則や周りの状況で決まることを表します。" },
+  { id: 56, cat: "文法", q: "<ruby>若<rt>わか</rt></ruby>い（  ）、いろいろな国へ旅行したほうがいい。", opts: ["うちに", "あいだに", "まえに", "あとで"], ans: 0, exp: "「〜うちに」＝その状態が変わらない間に、という意味です。" },
+  { id: 57, cat: "文法", q: "赤ちゃんが寝ている（  ）、掃除をしてしまおう。", opts: ["あいだに", "うちに", "ながら", "まま"], ans: 0, exp: "「〜あいだに」＝ある状態が続いている時間の中で、別の動作を完了させることを表します。" },
+  { id: 58, cat: "文法", q: "このケーキは甘すぎ（  ）、とてもおいしい。", opts: ["ず", "なく", "ないで", "なくて"], ans: 0, exp: "「〜ず（に）」＝「〜ないで」の少し硬い表現です。（する→せず）" },
+  { id: 59, cat: "文法", q: "傘を持た（  ）出かけて、雨に降られてしまった。", opts: ["ずに", "なくて", "ないで", "ない"], ans: 0, exp: "「〜ずに」＝〜しないで（付帯状況）。「持たないで」でも言えますが、選択肢では「ずに」が正解です。" },
+  { id: 60, cat: "文法", q: "昨日<ruby>習<rt>なら</rt></ruby>った漢字をもう忘れて（  ）。", opts: ["しまった", "おいた", "みた", "あった"], ans: 0, exp: "「〜てしまう」＝完了、または残念・後悔の気持ちを表します。" },
+  { id: 61, cat: "文法", q: "パーティーが始まる前に、飲み物を冷やして（  ）。", opts: ["おきます", "しまいます", "あります", "みます"], ans: 0, exp: "「〜ておく」＝次のことのために前もって準備しておくことを表します。" },
+  { id: 62, cat: "文法", q: "壁にきれいな絵が飾って（  ）。", opts: ["ある", "いる", "おく", "しまう"], ans: 0, exp: "「他動詞＋てある」＝誰かが意図的にした行為の結果が今も残っている状態を表します。" },
+  { id: 63, cat: "文法", q: "空が暗くなってきた。もうすぐ雨が降り（  ）だ。", opts: ["そう", "よう", "らしい", "みたい"], ans: 0, exp: "「ます形＋そうだ」＝見て直感的に感じる様態（今にも〜しそうだ）を表します。" },
+  { id: 64, cat: "文法", q: "山田さんは<ruby>風邪<rt>かぜ</rt></ruby>をひいている（  ）、咳をしている。", opts: ["らしく", "そうで", "ように", "はずで"], ans: 0, exp: "「〜らしい」＝聞いた話や観察した様子から推測することを表します。" },
+  { id: 65, cat: "文法", q: "この店は安い（  ）、料理もとてもおいしい。", opts: ["し", "から", "ので", "のに"], ans: 0, exp: "「〜し、〜し」＝理由や特徴をいくつか並べて言うときに使います。" },
+  { id: 66, cat: "文法", q: "薬を飲んだ（  ）、熱が下がらない。", opts: ["のに", "ので", "から", "し"], ans: 0, exp: "「〜のに」＝予想に反する結果（逆接・不満や驚き）を表します。" },
+  { id: 67, cat: "文法", q: "日本へ来たら、ぜひ連絡（  ）。", opts: ["してください", "してあげます", "してもらいます", "してくれます"], ans: 0, exp: "相手に行動を依頼するときの丁寧な表現は「〜てください」です。" },
+  { id: 68, cat: "文法", q: "<ruby>友達<rt>ともだち</rt></ruby>が引っ越しを手伝って（  ）。", opts: ["くれた", "あげた", "やった", "もらった"], ans: 0, exp: "主語が「友達（が）」なので、相手が私に何かをしてくれる「〜てくれた」を使います。" },
+  { id: 69, cat: "文法", q: "私は<ruby>先輩<rt>せんぱい</rt></ruby>に日本語のレポートを直して（  ）。", opts: ["もらった", "くれた", "あげた", "やった"], ans: 0, exp: "主語が「私は」で「先輩に」とあるので、恩恵を受ける「〜てもらった」を使います。" },
+  { id: 70, cat: "文法", q: "弟にパソコンの使い方を教えて（  ）。", opts: ["あげた", "くれた", "もらった", "くださった"], ans: 0, exp: "私が弟に何かをしてあげる場合は「〜てあげた」を使います。" },
+  { id: 71, cat: "文法", q: "部長はもうお帰り（  ）なりました。", opts: ["に", "を", "へ", "で"], ans: 0, exp: "尊敬語の「お＋ます形＋になる」の形です。" },
+  { id: 72, cat: "文法", q: "社長、重いですね。私がお荷物をお<ruby>持<rt>も</rt></ruby>ち（  ）。", opts: ["します", "なります", "されます", "くださいます"], ans: 0, exp: "自分がへりくだって相手のために行動する謙譲語「お＋ます形＋する」です。" },
+  { id: 73, cat: "文法", q: "先生、この本を（  ）か。", opts: ["ご覧になりました", "拝見しました", "伺いました", "申しました"], ans: 0, exp: "先生の動作を高める尊敬語なので、「見る」の尊敬語「ご覧になる」を使います。" },
+  { id: 74, cat: "文法", q: "先生のお宅へ（  ）とき、お土産を持っていきました。", opts: ["伺った", "いらっしゃった", "おっしゃった", "なさった"], ans: 0, exp: "「行く・訪問する」の謙譲語は「伺う（うかがう）」です。" },
+  { id: 75, cat: "文法", q: "母は私に野菜を無理やり食べ（  ）。", opts: ["させた", "られた", "された", "くれた"], ans: 0, exp: "使役形（〜させる）：母が私に強制して食べさせたことを表します。" },
+  { id: 76, cat: "文法", q: "子どものころ、よく母にピアノを練習（  ）。", opts: ["させられた", "させた", "られた", "された"], ans: 0, exp: "使役受身形（〜させられる）：やりたくないことを強制されてやった気持ちを表します。" },
+  { id: 77, cat: "文法", q: "満員電車で隣の人に足を（  ）。", opts: ["踏まれた", "踏ませた", "踏んだ", "踏んであげた"], ans: 0, exp: "迷惑の受身形（〜られる）：望まないことをされて迷惑だったことを表します。" },
+  { id: 78, cat: "文法", q: "このお寺は500年前に（  ）。", opts: ["建てられた", "建てさせた", "建った", "建てておいた"], ans: 0, exp: "歴史的建造物や作品などの客観的な事実を表す受身形です。" },
+  { id: 79, cat: "文法", q: "東京へ行く（  ）、新幹線と飛行機とどちらが便利ですか。", opts: ["なら", "たら", "と", "ば"], ans: 0, exp: "「〜なら」＝相手の話題や前提を受けてアドバイス・質問するときに使います。" },
+  { id: 80, cat: "文法", q: "このボタンを（  ）、おつりが出ます。", opts: ["押すと", "押すなら", "押したら", "押せば"], ans: 0, exp: "「辞書形＋と」＝機械の操作や自然現象など、必ず起こる結果を表します。" }
+];
+
+// 状態管理
+let state = {
+  clearedIds: [], // 正解済みの問題ID
+  wrongIds: [],   // 現在間違えたままの問題ID
+  totalAnswered: 0,
+  totalCorrect: 0,
+  showRuby: true
+};
+
+let currentQueue = [];
+let currentIndex = 0;
+let sessionCorrect = 0;
+let sessionWrongIds = [];
+
+// ローカルストレージから読み込み
+function loadState() {
+  const saved = localStorage.getItem("jlpt_n3_app_state_v1");
+  if (saved) {
+    try {
+      state = { ...state, ...JSON.parse(saved) };
+    } catch (e) {}
+  }
+  applyRubySetting();
+  updateHomeStats();
+}
+
+function saveState() {
+  localStorage.setItem("jlpt_n3_app_state_v1", JSON.stringify(state));
+}
+
+function toggleRuby() {
+  state.showRuby = !state.showRuby;
+  applyRubySetting();
+  saveState();
+}
+
+function applyRubySetting() {
+  const btn = document.getElementById("toggleRubyBtn");
+  if (state.showRuby) {
+    document.body.classList.remove("hide-ruby");
+    btn.textContent = "ふりがな: ON";
+  } else {
+    document.body.classList.add("hide-ruby");
+    btn.textContent = "ふりがな: OFF";
+  }
+}
+
+function updateHomeStats() {
+  const total = questionsData.length;
+  const cleared = state.clearedIds.length;
+  const pct = Math.round((cleared / total) * 100);
+  const acc = state.totalAnswered === 0 ? 0 : Math.round((state.totalCorrect / state.totalAnswered) * 100);
+
+  document.getElementById("statCleared").textContent = `${cleared} / ${total}`;
+  document.getElementById("statAccuracy").textContent = `${acc}%`;
+  document.getElementById("statWrongCount").textContent = `${state.wrongIds.length}問`;
+  document.getElementById("progressPercent").textContent = `${pct}%`;
+  document.getElementById("progressBar").style.width = `${pct}%`;
+
+  const retryBtn = document.getElementById("retryWrongBtn");
+  retryBtn.textContent = `間違えた問題だけ再トライ（${state.wrongIds.length}問）`;
+  retryBtn.disabled = state.wrongIds.length === 0;
+  retryBtn.style.opacity = state.wrongIds.length === 0 ? "0.5" : "1";
+}
+
+function shuffle(array) {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function startQuiz(mode) {
+  let pool = [];
+  if (mode === "vocab") {
+    pool = questionsData.filter(q => q.cat === "文字・語彙");
+  } else if (mode === "grammar") {
+    pool = questionsData.filter(q => q.cat === "文法");
+  } else if (mode === "wrong") {
+    pool = questionsData.filter(q => state.wrongIds.includes(q.id));
+  } else {
+    pool = [...questionsData];
+  }
+
+  if (pool.length === 0) return;
+
+  currentQueue = shuffle(pool);
+  currentIndex = 0;
+  sessionCorrect = 0;
+  sessionWrongIds = [];
+
+  document.getElementById("homeScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("quizScreen").classList.remove("hidden");
+  document.getElementById("homeBtn").classList.remove("hidden");
+
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = currentQueue[currentIndex];
+  document.getElementById("qCategory").textContent = `${q.cat}（No.${q.id}）`;
+  document.getElementById("qCounter").textContent = `${currentIndex + 1} / ${currentQueue.length}`;
+  document.getElementById("qText").innerHTML = q.q;
+
+  const container = document.getElementById("optionsContainer");
+  container.innerHTML = "";
+
+  // 選択肢をシャッフルして表示
+  const indexedOpts = q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans }));
+  const shuffledOpts = shuffle(indexedOpts);
+
+  shuffledOpts.forEach((opt) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.innerHTML = opt.text;
+    btn.onclick = () => handleAnswer(btn, opt.isCorrect, shuffledOpts, q);
+    container.appendChild(btn);
+  });
+
+  document.getElementById("explanationBox").style.display = "none";
+}
+
+function handleAnswer(selectedBtn, isCorrect, shuffledOpts, q) {
+  const buttons = document.querySelectorAll(".option-btn");
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (shuffledOpts[idx].isCorrect) {
+      btn.classList.add("correct");
+    }
+  });
+
+  state.totalAnswered++;
+
+  const resultLabel = document.getElementById("resultLabel");
+  if (isCorrect) {
+    state.totalCorrect++;
+    sessionCorrect++;
+    resultLabel.textContent = "⭕ 正解！";
+    resultLabel.style.color = "var(--correct)";
+
+    if (!state.clearedIds.includes(q.id)) {
+      state.clearedIds.push(q.id);
+    }
+    // 間違えたリストから削除
+    state.wrongIds = state.wrongIds.filter(id => id !== q.id);
+  } else {
+    selectedBtn.classList.add("wrong");
+    resultLabel.textContent = "❌ 不正解…";
+    resultLabel.style.color = "var(--wrong)";
+
+    if (!state.wrongIds.includes(q.id)) {
+      state.wrongIds.push(q.id);
+    }
+    if (!sessionWrongIds.includes(q.id)) {
+      sessionWrongIds.push(q.id);
+    }
+  }
+
+  saveState();
+
+  document.getElementById("explanationText").innerHTML = q.exp;
+  document.getElementById("explanationBox").style.display = "block";
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex < currentQueue.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("quizScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+
+  const total = currentQueue.length;
+  document.getElementById("sessionScore").textContent = `${sessionCorrect} / ${total}`;
+
+  const msg = document.getElementById("resultMessage");
+  if (sessionCorrect === total) {
+    msg.textContent = "素晴らしい！全問正解です！この調子で本番も頑張りましょう。";
+  } else {
+    msg.textContent = `間違えた ${sessionWrongIds.length} 問を復習して、弱点をなくしましょう！`;
+  }
+
+  const retryBtn = document.getElementById("retrySessionWrongBtn");
+  if (sessionWrongIds.length > 0) {
+    retryBtn.classList.remove("hidden");
+    retryBtn.textContent = `今回間違えた ${sessionWrongIds.length} 問だけやり直す`;
+  } else {
+    retryBtn.classList.add("hidden");
+  }
+}
+
+function retrySessionWrong() {
+  currentQueue = shuffle(questionsData.filter(q => sessionWrongIds.includes(q.id)));
+  currentIndex = 0;
+  sessionCorrect = 0;
+  sessionWrongIds = [];
+
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("quizScreen").classList.remove("hidden");
+  renderQuestion();
+}
+
+function showHome() {
+  document.getElementById("quizScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("homeScreen").classList.remove("hidden");
+  document.getElementById("homeBtn").classList.add("hidden");
+  updateHomeStats();
+}
+
+function resetProgress() {
+  if (confirm("これまでの到達度・正答率データをすべてリセットしますか？")) {
+    state = {
+      clearedIds: [],
+      wrongIds: [],
+      totalAnswered: 0,
+      totalCorrect: 0,
+      showRuby: state.showRuby
+    };
+    saveState();
+    updateHomeStats();
+  }
+}
+
+// 初期化
+loadState();
+</script>
+</body>
+</html>
